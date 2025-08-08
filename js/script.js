@@ -52,3 +52,19 @@ function clearTodos() {
     displayTodos();
 
 }
+
+function filterTodos() {
+    const filterText = prompt('Enter a keyword to filter todos:');
+    
+    if (filterText) {
+        const filteredTodos = todoList.filter(item => item.task.includes(filterText));
+        
+        // Display the filtered todos
+        const todoListElement = document.getElementById('todo-list');
+        todoListElement.innerHTML = ''; // Clear the list before displaying
+        
+        filteredTodos.forEach(item => {
+            todoListElement.innerHTML += `<div class = "text-gray-700 text-xl">${item.task} - ${item.date}</div>`;
+        });
+    }
+}
